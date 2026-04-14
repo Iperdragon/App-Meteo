@@ -1,0 +1,182 @@
+# 🌦️ Weather App (Java)
+
+Una semplice applicazione da terminale scritta in **Java** che permette di ottenere informazioni meteo di una città inserita dall’utente.
+
+L’app utilizza l’API di Open-Meteo per recuperare dati aggiornati e previsioni fino a 5 giorni.
+
+---
+
+# 📌 Funzionalità
+
+✔️ Inserimento città da input utente
+✔️ Visualizzazione meteo attuale:
+
+* 🌡️ Temperatura
+* 💨 Velocità del vento
+* 💧 Umidità
+* 🌧️ Precipitazioni
+
+✔️ Previsioni meteo fino a 5 giorni:
+
+* 📅 Data
+* 🔻 Temperatura minima
+* 🔺 Temperatura massima
+
+✔️ Gestione errori:
+
+* città non trovata
+* input non valido
+* errori API
+
+✔️ Validazione input utente
+✔️ Debug mode disattivabile
+
+---
+
+# 🧱 Struttura del progetto
+
+```text
+src/
+ ├── client/
+ │    └── WeatherApiClient.java
+ │
+ ├── service/
+ │    └── WeatherService.java
+ │
+ ├── model/
+ │    ├── WeatherData.java
+ │    └── DailyForecast.java
+ │
+ └── Main.java
+```
+
+---
+
+# ⚙️ Come funziona
+
+1. L’utente inserisce il nome di una città
+2. L’app invia una richiesta all’API per ottenere:
+
+   * coordinate (latitudine/longitudine)
+3. Viene effettuata una seconda richiesta per ottenere:
+
+   * meteo attuale
+   * previsioni giornaliere
+4. I dati vengono:
+
+   * parsati manualmente dal JSON
+   * convertiti in oggetti Java
+5. I risultati vengono stampati a console
+
+---
+
+# ▶️ Come eseguire l’app
+
+## 1. Compilazione
+
+Da terminale:
+
+```bash
+javac -d out src/**/*.java
+```
+
+## 2. Esecuzione
+
+```bash
+java -cp out Main
+```
+
+---
+
+# 🧪 Esempio di utilizzo
+
+```text
+Inserisci il nome della città: Palermo
+
+Meteo per Palermo
+Temperatura: 16.7°C
+Vento: 8.0 km/h
+Umidità: 65%
+Precipitazioni: 0.0 mm
+
+Previsioni prossimi giorni:
+2026-04-12 → Min: 10.7°C | Max: 21.7°C
+2026-04-13 → Min: 13.2°C | Max: 18.3°C
+...
+```
+
+---
+
+# 🔐 Sicurezza e buone pratiche implementate
+
+✔️ Validazione input utente
+✔️ Controllo errori HTTP
+✔️ Gestione eccezioni sicura (no dettagli tecnici esposti)
+✔️ Debug disattivabile tramite variabile
+✔️ Struttura a livelli (client / service / model)
+
+---
+
+# ⚠️ Limitazioni attuali
+
+* Parsing JSON manuale (fragile)
+* Nessuna interfaccia grafica (solo CLI)
+* Nessun caching dei dati
+* Nessuna gestione avanzata dei formati data
+* Supporto limitato per nomi città complessi (accenti/lingue)
+
+---
+
+# 🐞 Bug noti
+
+* Possibili errori con città contenenti caratteri speciali
+* Parsing basato su stringhe (può rompersi se cambia il formato API)
+* Output delle date non formattato (YYYY-MM-DD)
+
+---
+
+# 🔧 Miglioramenti futuri
+
+🚀 Possibili evoluzioni del progetto:
+
+* usare una libreria JSON (es. Gson)
+* aggiungere interfaccia grafica (JavaFX)
+* formattare le date (es. "Lunedì")
+* aggiungere icone meteo
+* supporto multilingua
+* caching risultati
+* gestione API key (per altre API)
+
+---
+
+# 🌐 API utilizzata
+
+Questa applicazione utilizza:
+
+👉 Open-Meteo
+
+Caratteristiche:
+
+* gratuita
+* senza API key
+* dati meteo aggiornati
+* supporto globale
+
+---
+
+# 🧑‍💻 Tecnologie utilizzate
+
+* Java (JDK 11+)
+* HTTP Client (java.net.http)
+* JSON parsing manuale
+* VS Code
+
+---
+
+# 👋 Conclusione
+
+Questa app rappresenta un ottimo punto di partenza per comprendere lo sviluppo backend in Java.
+
+È semplice, ma contiene già concetti fondamentali utilizzati in applicazioni reali.
+
+---
